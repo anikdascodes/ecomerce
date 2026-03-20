@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-surface: var(--surface);
+    --color-surface-strong: var(--surface-strong);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --font-sans: var(--font-manrope);
+    --font-mono: var(--font-manrope);
+}
+
+:root {
+    --background: #f4ede4;
+    --foreground: #1f1812;
+    --primary: #231913;
+    --primary-foreground: #fff9f2;
+    --muted: #e9ddd0;
+    --muted-foreground: #6f6257;
+    --border: #d7c7b8;
+    --surface: #fffaf4;
+    --surface-strong: #f2e4d4;
+    --surface-soft: #f6ece0;
+    --surface-band: #ecdfd1;
+    --accent: #b57b3f;
+    --accent-foreground: #fffaf4;
+}
+
+@layer base {
+    * {
+        border-color: var(--border);
+    }
+
+    html {
+        scroll-padding-top: 6rem;
+    }
+
+    body {
+        background:
+            radial-gradient(
+                circle at top,
+                rgba(255, 255, 255, 0.7),
+                transparent 35%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(255, 252, 247, 0.9),
+                rgba(244, 237, 228, 1)
+            );
+        color: var(--foreground);
+        font-family: var(--font-manrope);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-cormorant);
+        letter-spacing: -0.03em;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-cormorant);
+    }
+
+    .surface-card {
+        background: rgba(255, 250, 244, 0.82);
+        backdrop-filter: blur(12px);
+    }
+
+    .panel-card {
+        background: rgba(255, 250, 244, 0.82);
+        backdrop-filter: blur(12px);
+    }
+
+    .panel-soft {
+        background-color: var(--surface-soft);
+    }
+
+    .panel-strong {
+        background-color: var(--surface);
+    }
+
+    .overlay-card {
+        background: rgba(255, 250, 244, 0.92);
+        backdrop-filter: blur(12px);
+    }
+
+    .section-band {
+        background-color: var(--surface-band);
+    }
+
+    .soft-shadow {
+        box-shadow: 0 24px 70px rgba(46, 32, 20, 0.08);
+    }
+}
